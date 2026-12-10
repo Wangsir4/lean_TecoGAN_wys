@@ -9,7 +9,8 @@ import os
 import collections
 import matplotlib.pyplot as plt
 from scipy.ndimage.interpolation import zoom
-from skimage.measure import compare_ssim
+#from skimage.measure import compare_ssim                            # deprecated By WYS
+from skimage.metrics import structural_similarity as compare_ssim    # Added By WYS
 import torch
 from IPython import embed
 import cv2

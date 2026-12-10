@@ -63,11 +63,21 @@ if( runcase == 0 ): # download inference data, trained models
     cmd3 = "wget https://ge.in.tum.de/download/data/TecoGAN/tos_HR.zip -O HR/tos.zip;"
     cmd3 += "unzip HR/tos.zip -d HR; rm HR/tos.zip"
     subprocess.call(cmd3, shell=True)
-    
+##########################################################################################################
+########################################################################################################## 
+# 修改以下的数据及输入项， 满足我们项目的要求进行推理计算。 
 elif( runcase == 1 ): # inference a trained model
     
     dirstr = './results/' # the place to save the results
-    testpre = ['calendar'] # the test cases
+    # 000_cars  011_girls   015_traffic  020_street
+    # calendar   foliage  face   city  walk   bridge  room  
+    # fallenleaves nightbushB   nightflower  walkingfeet   shennannight  monkey                     
+    
+    testpre1 = ['calendar', 'foliage', 'face', "city" ,"walk"  ,"bridge" ,"room"  ]    # the test cases
+    #testpre2 = ['000_cars', '011_girls', '015_traffic', "020_street"  ]    # the test cases
+    #testpre3 = ['fallenleaves', 'nightbushB', 'nightflower', "walkingfeet" ,"shennannight"  ,"monkey"  ]    # the test cases
+    # testpre4 = ['vimoA', 'vimoB', 'vimoC', "vimoD"  ]    # the test cases
+    testpre = testpre1
 
     if (not os.path.exists(dirstr)): os.mkdir(dirstr)
     
@@ -91,14 +101,23 @@ elif( runcase == 1 ): # inference a trained model
 
 elif( runcase == 2 ): # calculate all metrics, and save the csv files, should use png
 
-    testpre = ["calendar"] # just put more scenes to evaluate all of them
-    dirstr = './results/'  # the outputs
-    tarstr = './HR/'       # the GT
+    #testpre = ["calendar"] # just put more scenes to evaluate all of them
+   
+    testpre1 = ['calendar', 'foliage', 'face', "city" ,"walk"  ,"bridge" ,"room"  ]    # the test cases
+    testpre2 = ['000_cars', '011_girls', '015_traffic', "020_street"  ]    # the test cases
+    testpre3 = ['fallenleaves', 'nightbushB', 'nightflower', "walkingfeet" ,"shennannight"  ,"monkey"  ]    # the test cases
+    testpre4 = ['vimoA', 'vimoB', 'vimoC', "vimoD"  ]    # the test cases
+    testpre = testpre1 + testpre2 + testpre3 + testpre4
+    
+    dirstr = './results/'  #当前路径是TecoGAN，其下的results/存放推理输出的视频及运行时Log文件。 比较对象不同随时切换
+    # dirstr = '/home/wangsir4/Mycode/mmagic/HR_video_png/'  # 在TecoGAN当前目录下， 需用全路径
+
+    tarstr = './HR/'       # the GT  存放真值视频的路径
 
     tar_list = [(tarstr+_) for _ in testpre]
     out_list = [(dirstr+_) for _ in testpre]
     cmd1 = ["python3", "metrics.py",
-        "--output", dirstr+"metric_log/",
+        "--output", dirstr+"metric_log/",   
         "--results", ",".join(out_list),
         "--targets", ",".join(tar_list),
     ]
